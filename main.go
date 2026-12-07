@@ -1,5 +1,25 @@
 package main
 
+import (
+	"fmt"
+	"log"
+	"net/http"
+	"poke-repertoire/src/golang/handlers"
+)
+
 func main() {
-	
+	fmt.Println("Serveur lancé : http://localhost:8080")
+
+	// Gestion des fichiers CSS et HTML statiques
+	http.Handle("/html-css/", http.StripPrefix("/html-css/", http.FileServer(http.Dir("./src/html-css"))))
+
+	// Gestion des images
+	http.Handle("/images/", http.StripPrefix("/images/", http.FileServer(http.Dir("./src/images"))))
+
+	// Page d'accueil
+	http.HandleFunc("/", handlers.Home)
+
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal(err)
+	}
 }
