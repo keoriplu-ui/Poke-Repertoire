@@ -1,4 +1,4 @@
-package recuperation_unique_pokemon
+package equipe
 
 import (
 	"encoding/json"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func Recuperation_unique_pokemon(lien string) (structure_donnee.Pokemon, string) {
+func Get_pokemons(lien string) (structure_donnee.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
 	reponse, err := client.Get(lien)
 	if err != nil {
@@ -27,5 +27,5 @@ func Recuperation_unique_pokemon(lien string) (structure_donnee.Pokemon, string)
 		fmt.Println(err)
 		return structure_donnee.Pokemon{}, err.Error()
 	}
-	return pokemons[0] , ""
+	return pokemons[0], ""
 }
