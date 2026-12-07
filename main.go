@@ -5,5 +5,5 @@ import (
 )
 
 func main() {
-	test_recuperation.TestRecuperationEquipe()
+	test_recuperation.TestRecuperationDresseur()
 }
