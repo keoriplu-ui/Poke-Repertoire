@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	"poke-repertoire/src/golang/recuperation/recuperation_pokemon"
+	"poke-repertoire/src/golang/recuperation/pokemon"
 	"poke-repertoire/src/golang/structure_donnee"
 	"testing"
 )

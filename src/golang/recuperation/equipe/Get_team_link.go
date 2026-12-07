@@ -1,4 +1,4 @@
-package recuperation_separe
+package equipe
 
 import (
 	"encoding/json"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func RecuperationEquipeLien() ([]structure_donnee.Equipe, string) {
+func Get_team_link() ([]structure_donnee.Equipe, string) {
 	client := http.Client{Timeout: 60 * time.Second}
 	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/teams")
 	if err != nil {
