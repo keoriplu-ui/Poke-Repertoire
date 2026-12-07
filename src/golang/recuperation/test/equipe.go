@@ -2,11 +2,11 @@ package test_recuperation
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/recuperation/recuperation_equipe"
+	"poke-repertoire/src/golang/recuperation/equipe"
 )
 
 func TestRecuperationEquipe() {
-	equipes, err := recuperation_equipe.RecuperationEquipe()
+	equipes, err := equipe.Get_team_link()
 	if err != "" {
 		fmt.Println(err)
 		fmt.Println("a")

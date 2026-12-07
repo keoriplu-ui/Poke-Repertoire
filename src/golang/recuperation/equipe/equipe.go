@@ -1,4 +1,4 @@
-package recuperation_equipe
+package equipe
 
 import (
 	"fmt"
@@ -7,12 +7,12 @@ import (
 )
 
 func RecuperationEquipe() ([]structure_donnee.Equipe, string) {
-	equipes, err := recuperation_separe.RecuperationEquipeLien()
+	equipes, err := Get_team_link()
 	if err != "" {
 		fmt.Println(err)
 		return []structure_donnee.Equipe{}, err
 	}
-	equipes, err = recuperation_separe.RecuperationEquipePokemon(equipes)
+	equipes, err = Get_teams(equipes)
 	if err != "" {
 		fmt.Println(err)
 		return []structure_donnee.Equipe{}, err
