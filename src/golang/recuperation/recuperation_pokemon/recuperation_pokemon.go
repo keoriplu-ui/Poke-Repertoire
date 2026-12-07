@@ -10,7 +10,7 @@ import (
 
 func Recuperation_pokemon(lien string) ([]structure_donnee.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
-	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/teams")
+	reponse, err := client.Get(lien)
 	if err != nil {
 		fmt.Println(err)
 		return []structure_donnee.Pokemon{}, err.Error()
