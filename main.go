@@ -19,6 +19,9 @@ func main() {
 	// Page d'accueil
 	http.HandleFunc("/", handlers.Home)
 
+	//Page des équipes
+	http.HandleFunc("/equipes", handlers.Teams)
+
 	if err := http.ListenAndServe(":8080", nil); err != nil {
 		log.Fatal(err)
 	}
