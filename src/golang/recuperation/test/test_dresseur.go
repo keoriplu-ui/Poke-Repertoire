@@ -2,7 +2,7 @@ package test_recuperation
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/recuperation/recuperation_dresseur"
+	"poke-repertoire/src/golang/recuperation/dresseur"
 )
 
 func TestRecuperationDresseur() {
