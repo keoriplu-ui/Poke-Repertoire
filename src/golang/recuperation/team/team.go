@@ -2,19 +2,19 @@ package equipe
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/structure_donnee"
+	"poke-repertoire/src/golang/structures"
 )
 
-func RecuperationEquipe() ([]structure_donnee.Equipe, string) {
+func Get_team() ([]structures.Equipe, string) {
 	equipes, err := Get_team_link()
 	if err != "" {
 		fmt.Println(err)
-		return []structure_donnee.Equipe{}, err
+		return []structures.Equipe{}, err
 	}
 	equipes, err = Get_teams(equipes)
 	if err != "" {
 		fmt.Println(err)
-		return []structure_donnee.Equipe{}, err
+		return []structures.Equipe{}, err
 	}
 	return equipes, ""
 }
