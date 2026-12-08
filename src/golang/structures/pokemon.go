@@ -1,4 +1,4 @@
-package structure_donnee
+package structures
 
 type Pokemon struct {
 	Id 					int 	`json:"id"`
