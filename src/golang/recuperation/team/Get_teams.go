@@ -2,13 +2,13 @@ package equipe
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/structure_donnee"
+	"poke-repertoire/src/golang/structures"
 )
 
-func Get_teams(equipes []structure_donnee.Equipe) ([]structure_donnee.Equipe, string) {
+func Get_teams(equipes []structures.Equipe) ([]structures.Equipe, string) {
 
 	for index, equipe := range equipes {
-		ajout_pokemons := []structure_donnee.Pokemon{}
+		ajout_pokemons := []structures.Pokemon{}
 		for _, lien := range equipe.Equipe_lien {
 			pokemon, err := Get_pokemons(lien)
 			if err != "" {

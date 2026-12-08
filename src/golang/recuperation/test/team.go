@@ -2,7 +2,7 @@ package test_recuperation
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/recuperation/equipe"
+	"poke-repertoire/src/golang/recuperation/team"
 )
 
 func TestRecuperationEquipe() {

@@ -4,28 +4,28 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"poke-repertoire/src/golang/structure_donnee"
+	"poke-repertoire/src/golang/structures"
 	"time"
 )
 
-func Recuperation_pokemon(lien string) ([]structure_donnee.Pokemon, string) {
+func Recuperation_pokemon() ([]structures.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
-	reponse, err := client.Get(lien)
+	reponse, err := client.Get("https://https//poke-repertoire.vercel.app/api/pokemon/")
 	if err != nil {
 		fmt.Println(err)
-		return []structure_donnee.Pokemon{}, err.Error()
+		return []structures.Pokemon{}, err.Error()
 	}
 	if reponse.StatusCode != 200 {
 		fmt.Println(err)
 		reponse.Body.Close()
-		return []structure_donnee.Pokemon{}, reponse.Status
+		return []structures.Pokemon{}, reponse.Status
 	}
-	var pokemons []structure_donnee.Pokemon
+	var pokemons []structures.Pokemon
 	err = json.NewDecoder(reponse.Body).Decode(&pokemons)
 	reponse.Body.Close()
 	if err != nil {
 		fmt.Println(err)
-		return []structure_donnee.Pokemon{}, err.Error()
+		return []structures.Pokemon{}, err.Error()
 	}
 	return pokemons, ""
 }
