@@ -3,7 +3,7 @@ package handlers
 import (
 	"log"
 	"net/http"
-	dresseur "poke-repertoire/src/golang/recuperation/trainer"
+	dresseur "poke-repertoire/src/golang/get_functions/trainer"
 	"text/template"
 )
 
@@ -14,7 +14,7 @@ func Trainers(response_writer http.ResponseWriter, request *http.Request) {
 		http.Error(response_writer, "Erreur lors du chargement de la page", http.StatusInternalServerError)
 		return
 	}
-	trainers, erreur := dresseur.Recuperation_Dresseur()
+	trainers, erreur := dresseur.Get_trainers()
 	if erreur != "" {
 		log.Println(erreur)
 		http.Error(response_writer, "Erreur lors de la récupération des dresseurs", http.StatusInternalServerError)

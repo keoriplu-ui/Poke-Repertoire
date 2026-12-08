@@ -1,4 +1,4 @@
-package recuperation_pokemon
+package equipe
 
 import (
 	"encoding/json"
@@ -8,24 +8,24 @@ import (
 	"time"
 )
 
-func Recuperation_pokemon() ([]structures.Pokemon, string) {
+func Get_pokemons_for_team(lien string) (structures.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
-	reponse, err := client.Get("https://https//poke-repertoire.vercel.app/api/pokemon/")
+	reponse, err := client.Get(lien)
 	if err != nil {
 		fmt.Println(err)
-		return []structures.Pokemon{}, err.Error()
+		return structures.Pokemon{}, err.Error()
 	}
 	if reponse.StatusCode != 200 {
 		fmt.Println(err)
 		reponse.Body.Close()
-		return []structures.Pokemon{}, reponse.Status
+		return structures.Pokemon{}, reponse.Status
 	}
 	var pokemons []structures.Pokemon
 	err = json.NewDecoder(reponse.Body).Decode(&pokemons)
 	reponse.Body.Close()
 	if err != nil {
 		fmt.Println(err)
-		return []structures.Pokemon{}, err.Error()
+		return structures.Pokemon{}, err.Error()
 	}
-	return pokemons, ""
+	return pokemons[0], ""
 }
