@@ -6,6 +6,6 @@ type Dresseur struct {
 	Age              int     `json:"age"`
 	Region_d_origine string  `json:"origin_region"`
 	Ville_d_origine  string  `json:"origin_city"`
-	Pokemon_favori   Pokemon `json:"best_buddy"`
-	Equipe           Equipe  `json:"team"`
+	Pokemon_favori   string  `json:"best_buddy"`
+	Equipe           string  `json:"team"`
 }

@@ -9,7 +9,7 @@ func TestRecuperationDresseur() {
 	dresseurs, err := recuperation_dresseur.Recuperation_Dresseur()
 	if err != "" {
 		fmt.Println(err)
-		fmt.Println("a")
+		fmt.Println("B")
 		return
 	}
 	for _, dresseur := range dresseurs {

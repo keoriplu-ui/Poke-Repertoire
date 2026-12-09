@@ -8,7 +8,7 @@ import (
 )
 
 func Teams(w http.ResponseWriter, r *http.Request) {
-	t, err := template.ParseFiles("./src/html-css/equipes.html")
+	t, err := template.ParseFiles("./src/html-css/teams.html")
 	if err != nil {
 		log.Println("Erreur template :", err)
 		http.Error(w, "Erreur lors du chargement de la page", http.StatusInternalServerError)

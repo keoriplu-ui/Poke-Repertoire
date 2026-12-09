@@ -6,7 +6,7 @@ import (
 )
 
 func TestRecuperationEquipe() {
-	equipes, err := equipe.Get_team_link()
+	equipes, err := equipe.Get_team()
 	if err != "" {
 		fmt.Println(err)
 		fmt.Println("a")
