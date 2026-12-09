@@ -2,11 +2,11 @@ package test_recuperation
 
 import (
 	"fmt"
-	"poke-repertoire/src/golang/recuperation/dresseur"
+	"poke-repertoire/src/golang/recuperation/trainer"
 )
 
 func TestRecuperationDresseur() {
-	dresseurs, err := recuperation_dresseur.Recuperation_Dresseur()
+	dresseurs, err := trainer.Recuperation_Dresseur()
 	if err != "" {
 		fmt.Println(err)
 		fmt.Println("B")

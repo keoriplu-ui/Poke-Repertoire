@@ -1,2 +1,0 @@
-package recuperation_dresseur
-

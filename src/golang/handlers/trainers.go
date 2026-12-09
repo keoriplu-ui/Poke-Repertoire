@@ -3,7 +3,7 @@ package handlers
 import (
 	"log"
 	"net/http"
-	dresseur "poke-repertoire/src/golang/recuperation/dresseur"
+	dresseur "poke-repertoire/src/golang/recuperation/trainer"
 	"text/template"
 )
 

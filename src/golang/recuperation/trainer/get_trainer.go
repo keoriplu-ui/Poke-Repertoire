@@ -1,4 +1,4 @@
-package recuperation_dresseur
+package trainer
 
 import (
 	"encoding/json"
