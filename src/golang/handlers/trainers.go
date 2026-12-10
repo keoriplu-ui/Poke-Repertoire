@@ -18,8 +18,9 @@ func Trainers(response_writer http.ResponseWriter, request *http.Request) {
 	if erreur != "" {
 		log.Println(erreur)
 		http.Error(response_writer, "Erreur lors de la récupération des dresseurs", http.StatusInternalServerError)
+		return
 	}
-
+	
 	err = template.Execute(response_writer, trainers)
 	if err != nil {
 		log.Println("Erreur execution :", err)
