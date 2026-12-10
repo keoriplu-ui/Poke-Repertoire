@@ -1,15 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/html-css/style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="../pictures/logo_superball.png">
-    <title>trainers</title>
-</head>
-<body>
-    <button class="back-btn" onclick="window.location.href='index.html'" title="Retour à l'accueil">← Accueil</button>
 
-    <center><h1>Dresseurs</h1></center>
-</body>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/html-css/style.css">
+        <link rel="icon" type="image/png" sizes="32x32" href="../images/logo_superball.png">
+        <title>trainers</title>
+    </head>
+    
+    <body>
+        <button class="back-btn" onclick="window.location.href='../../index.html'" title="Retour à l'accueil">← Accueil</button>
+        <center><h1>Dresseurs</h1></center>
+        
+        {{range .}} <!-- parcours tous les dresseurs un par un --> <!-- .= dresseur actuel -->
+        <div>
+            <h2>{{.Name}}</h2> <!-- au 1er passage de boucle : affiche le 1er dresseur, puis le 2e, etc -->
+                
+                    <p>Nom : {{.Name}}</p>
+                    <p>Age : {{.Age}} ans</p>
+                    <p>Région d'origine : {{.Origin_region}}</p>
+                    <p>Ville d'origine : {{.Origin_city}}</p>
+                    <p>Pokémon favori : {{.Best_buddy}}</p>
+                    <p>Equipe : {{.Team}}</p>
+                
+        {{end}}
+        </div>
+
+    </body>
 </html>
+
