@@ -4,14 +4,6 @@ import (
 	"poke-repertoire/src/golang/structures"
 	"strconv"
 )
-func estNombre(s string) bool {
-	for _, car := range s {
-		if car < '0' || car > '9' {
-			return false
-		}
-	}
-	return true
-}
 
 func Selection_Id(id string, e []structures.Equipe) ([]structures.Equipe, string) {
 	id_nombre, err := strconv.Atoi(id)

@@ -3,7 +3,7 @@ package handlers
 import (
 	"log"
 	"net/http"
-	equipe "poke-repertoire/src/golang/recuperation/team"
+	"poke-repertoire/src/golang/recuperation/team"
 	"text/template"
 )
 
