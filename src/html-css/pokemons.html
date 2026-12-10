@@ -1,14 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Nunito:wght@400;600&display=swap">
     <link rel="stylesheet" href="/html-css/style.css">
     <link rel="icon" type="image/png" sizes="32x32" href="../pictures/logo_superball.png">
-    <title>pokemons</title>
+    <title>Pokédex</title>
 </head>
-<body>
-    <button class="back-btn" onclick="window.location.href='index.html'" title="Retour à l'accueil">← Accueil</button>
-    <center><h1>Pokémons</h1></center>
+<body class="pokedex">
+
+    <header class="dex-header">
+        <div class="dex-lens" aria-hidden="true"></div>
+        <h1>Pokédex</h1>
+        <button class="back-btn" onclick="window.location.href='index.html'" title="Retour à l'accueil">← Accueil</button>
+    </header>
+
+    <main class="dex-grid">
+        {{range .}}
+        <article class="dex-card" data-type="{{.First_type}}">
+            <div class="dex-frame">
+                <img class="dex-sprite" src="{{.Picture}}" alt="{{.Name}}" loading="lazy">
+                <div class="dex-ident">
+                    <span class="dex-id">N°{{.Id}}</span>
+                    <h2>{{.Name}}</h2>
+                    <p class="dex-attack"><span>Attaque phare : </span>{{.Signature_attack}}</p>
+                </div>
+                
+                <div class="dex-side">
+                    <span class="type" data-type="{{.First_type}}">{{.First_type}}</span>
+                    {{if .Second_type}}<span class="type" data-type="{{.Second_type}}">{{.Second_type}}</span>{{end}}
+                </div>
+                <p class="dex-desc">{{.Description}}</p>
+                <p class="dex-gen">Gen {{.Generation}}</p>
+            </div>
+        </article>
+        {{end}}
+    </main>
+
 </body>
 </html>
