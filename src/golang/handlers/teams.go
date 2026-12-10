@@ -18,6 +18,7 @@ func Teams(w http.ResponseWriter, r *http.Request) {
 	if erreur != "" {
 		log.Println(erreur)
 		http.Error(w, "Erreur lors de la récupération des équipes", http.StatusInternalServerError)
+		return
 	}
 
 	err = t.Execute(w, teams)

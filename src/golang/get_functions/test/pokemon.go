@@ -12,8 +12,8 @@ import (
 func Test_get_pokemons(t *testing.T) {
 	t.Run("Succès - Récupération des pokémons", func(t *testing.T) {
 		mockPokemons := []structures.Pokemon{
-			{Id: 1, Nom: "Bulbizarre"},
-			{Id: 4, Nom: "Salamèche"},
+			{Id: 1, Name: "Bulbizarre"},
+			{Id: 4, Name: "Salamèche"},
 		}
 
 		// Création d'un faux serveur HTTP local pour simuler l'API
@@ -32,8 +32,8 @@ func Test_get_pokemons(t *testing.T) {
 		if len(pokemons) != len(mockPokemons) {
 			t.Fatalf("Attendu %d pokémons, mais reçu %d", len(mockPokemons), len(pokemons))
 		}
-		if pokemons[0].Nom != "Bulbizarre" {
-			t.Errorf("Attendu 'Bulbizarre', mais reçu '%s'", pokemons[0].Nom)
+		if pokemons[0].Name != "Bulbizarre" {
+			t.Errorf("Attendu 'Bulbizarre', mais reçu '%s'", pokemons[0].Name)
 		}
 	})
 
