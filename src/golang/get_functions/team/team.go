@@ -1,11 +1,11 @@
-package equipe
+package team
 
 import (
 	"fmt"
 	"poke-repertoire/src/golang/structures"
 )
 
-func Get_team() ([]structures.Teams, string) {
+func Team() ([]structures.Teams, string) {
 	equipes, err := Get_team_link()
 	if err != "" {
 		fmt.Println(err)

@@ -1,4 +1,4 @@
-package trainer
+package get_trainer
 
 import (
 	"encoding/json"

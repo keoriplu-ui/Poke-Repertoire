@@ -6,7 +6,7 @@ import (
 )
 
 func Test_get_trainers() {
-	dresseurs, err := trainer.Get_trainers()
+	dresseurs, err := get_trainer.Get_trainers()
 	if err != "" {
 		fmt.Println(err)
 		fmt.Println("a")

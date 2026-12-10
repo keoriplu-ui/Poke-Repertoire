@@ -3,7 +3,7 @@ package handlers
 import (
 	"log"
 	"net/http"
-	recuperation_pokemon "poke-repertoire/src/golang/get_functions/pokemon"
+	"poke-repertoire/src/golang/get_functions/pokemon"
 	"text/template"
 )
 
@@ -14,7 +14,7 @@ func Pokemons(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Erreur lors du chargement de la page", http.StatusInternalServerError)
 		return
 	}
-	Pokemons, erreur := recuperation_pokemon.Get_pokemons()
+	Pokemons, erreur := get_pokemons.Get_pokemons()
 	if erreur != "" {
 		log.Println(erreur)
 		http.Error(w, "Erreur lors de la récupération des équipes", http.StatusInternalServerError)

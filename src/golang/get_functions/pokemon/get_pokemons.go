@@ -1,4 +1,4 @@
-package recuperation_pokemon
+package get_pokemons
 
 import (
 	"encoding/json"

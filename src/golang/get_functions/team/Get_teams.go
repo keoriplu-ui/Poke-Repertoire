@@ -1,4 +1,4 @@
-package equipe
+package team
 
 import (
 	"fmt"
