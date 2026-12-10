@@ -14,13 +14,19 @@ func main() {
 	http.Handle("/html-css/", http.StripPrefix("/html-css/", http.FileServer(http.Dir("./src/html-css"))))
 
 	// Gestion des images
-	http.Handle("/images/", http.StripPrefix("/images/", http.FileServer(http.Dir("./src/images"))))
+	http.Handle("/pictures/", http.StripPrefix("/pictures/", http.FileServer(http.Dir("./src/pictures"))))
 
 	// Page d'accueil
 	http.HandleFunc("/", handlers.Home)
 
 	//Page des équipes
-	http.HandleFunc("/equipes", handlers.Teams)
+	http.HandleFunc("/teams", handlers.Teams)
+
+	//Page des pokémons
+	http.HandleFunc("/pokemons", handlers.Pokemons)
+
+	//Page des dresseurs
+	http.HandleFunc("/trainers", handlers.Trainers)
 
 	if err := http.ListenAndServe(":8080", nil); err != nil {
 		log.Fatal(err)
