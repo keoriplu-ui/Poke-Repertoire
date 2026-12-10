@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	get_pokemons "poke-repertoire/src/golang/get_functions/pokemon"
 	"poke-repertoire/src/golang/structures"
 	"time"
 )
@@ -26,6 +27,14 @@ func Get_trainers() ([]structures.Trainers, string) {
 	if err != nil {
 		fmt.Println(err)
 		return []structures.Trainers{}, err.Error()
+	}
+	for i := 0; i < len(dresseurs); i++ {
+		best_buddy, err := get_pokemons.Get_pokemon(dresseurs[i].Best_buddy_link)
+		if err != "" {
+			fmt.Println(err)
+			return []structures.Trainers{}, err
+		}
+		dresseurs[i].Best_buddy = best_buddy
 	}
 	return dresseurs, ""
 }

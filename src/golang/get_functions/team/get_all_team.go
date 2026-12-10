@@ -1,17 +1,17 @@
-package team
+package get_team
 
 import (
 	"fmt"
 	"poke-repertoire/src/golang/structures"
 )
 
-func Team() ([]structures.Teams, string) {
-	equipes, err := Get_team_link()
+func AllTeam() ([]structures.Teams, string) {
+	equipes, err := GetTeamLink()
 	if err != "" {
 		fmt.Println(err)
 		return []structures.Teams{}, err
 	}
-	equipes, err = Get_teams(equipes)
+	equipes, err = GetTeamPoke(equipes)
 	if err != "" {
 		fmt.Println(err)
 		return []structures.Teams{}, err

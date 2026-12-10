@@ -1,4 +1,4 @@
-package team
+package get_pokemons
 
 import (
 	"encoding/json"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func Get_pokemons_for_team(lien string) (structures.Pokemon, string) {
+func Get_pokemon(lien string) (structures.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
 	reponse, err := client.Get(lien)
 	if err != nil {
