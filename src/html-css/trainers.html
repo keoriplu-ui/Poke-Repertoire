@@ -4,12 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/html-css/style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="../pictures/logo_superball.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/logo_superball.png">
     <title>trainers</title>
 </head>
-<body>
-    <button class="back-btn" onclick="window.location.href='index.html'" title="Retour à l'accueil">← Accueil</button>
-
-    <center><h1>Dresseurs</h1></center>
-</body>
+    
+    <body>
+        <button class="back-btn" onclick="window.location.href='../../index.html'" title="Retour à l'accueil">← Accueil</button>
+        <center><h1>Dresseurs</h1></center>
+        {{range .}} <!-- parcours toutes les équipes une par une --> <!-- .= équipe actuelle -->
+        <div>
+            <h2>Équipe n°{{.Id}}</h2> <!-- au 1er passage de boucle : affiche équipe 1, puis équipe 2, etc -->
+            {{range .Pokemon}} <!-- parcours les pokémons de cette équipe --> <!-- .= pokémon -->
+                <p>
+                    {{.Nom}} <!-- affiche le pokémon -->
+                </p>
+            {{end}}
+        </div>
+        {{end}}
+    </body>
 </html>
+
+    <body>
+        <button class="back-btn" onclick="window.location.href='../../index.html'" title="Retour à l'accueil">← Accueil</button>
+        <center><h1>Dresseurs</h1></center>
+        {{range .}} <!-- parcours tous les dresseurs un par un --> <!-- .= dresseur actuel -->
+        <div>
+            <h2>Dresseur {{.Nom}}</h2> <!-- au 1er passage de boucle : affiche le 1er dresseur, puis le 2e, etc -->
+            {{end}}
+        </div>
+        {{end}}
+    </body>
