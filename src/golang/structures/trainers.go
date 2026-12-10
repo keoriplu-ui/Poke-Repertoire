@@ -6,6 +6,6 @@ type Trainers struct {
 	Age             int     `json:"age"`
 	Origin_region 	string  `json:"origin_region"`
 	Origin_city  	string  `json:"origin_city"`
-	Best_buddy   	Pokemon `json:"best_buddy"`
-	Team           	Teams  `json:"team"`
+	Best_buddy   	string `json:"best_buddy"`
+	Team           	string  `json:"team"`
 }
