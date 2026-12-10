@@ -9,7 +9,7 @@ func Test_get_trainers() {
 	dresseurs, err := get_trainer.Get_trainers()
 	if err != "" {
 		fmt.Println(err)
-		fmt.Println("a")
+		fmt.Println("B")
 		return
 	}
 	for _, dresseur := range dresseurs {

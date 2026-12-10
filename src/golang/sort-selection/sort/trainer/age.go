@@ -1,0 +1,27 @@
+package sort_trainer
+
+import (
+	"poke-repertoire/src/golang/structures"
+	"slices"
+)
+
+func Age(a []structures.Dresseur, order string) {
+	for i := range a {
+		a[i].IndexComparison = a[i].Age
+	}
+	//Trie la tranche en place par ordre croissant
+	n := len(a)
+	// 1. Construire un tas max, en partant du dernier nœud ayant un enfant
+	for i := n/2 - 1; i >= 0; i-- {
+		Sift(a, i, n)
+	}
+	// 2. Placer le maximum à la fin, puis réparer le tas restant.
+	for end := n - 1; end > 0; end-- {
+		a[0], a[end] = a[end], a[0]
+		Sift(a, 0, end)
+	}
+	//retourner la liste si order est "decroissant"
+	if order == "decroissant" {
+		slices.Reverse(a)
+	}
+}

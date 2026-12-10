@@ -8,4 +8,5 @@ type Trainers struct {
 	Origin_city  	string  `json:"origin_city"`
 	Best_buddy   	Pokemon `json:"best_buddy"`
 	Team           	Teams  `json:"team"`
+	IndexComparison  int
 }
