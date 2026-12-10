@@ -8,14 +8,14 @@
         <title>teams</title>
     </head>
     <body>
-        <a href="/" class="back-btn" title="Retour à l'accueil">← Accueil</a>
+        <a href="index.html" class="back-btn" title="Retour à l'accueil">← Accueil</a>
         <center><h1>Equipe</h1></center>
         {{range .}}
         <div>
             <h2>Équipe n°{{.Id}}</h2>
-            {{range .Equipe_pokemon}}
+            {{range .Team_Pokemon}}
                 <p>
-                    {{.Nom}}
+                    {{.Name}}
                 </p>
             {{end}}
         </div>

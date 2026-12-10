@@ -1,13 +1,12 @@
 package structures
 
-type Dresseur struct {
-	Id               int    `json:"id"`
-	Nom              string `json:"name"`
-	Age              int    `json:"age"`
-	Region_d_origine string `json:"origin_region"`
-	Ville_d_origine  string `json:"origin_city"`
-	Pokemon_favori   string `json:"best_buddy"`
-	Equipe           string `json:"team"`
-	ValueString      int
+type Trainers struct {
+	Id              int     `json:"id"`
+	Name            string  `json:"name"`
+	Age             int     `json:"age"`
+	Origin_region 	string  `json:"origin_region"`
+	Origin_city  	string  `json:"origin_city"`
+	Best_buddy   	Pokemon `json:"best_buddy"`
+	Team           	Teams  `json:"team"`
 	IndexComparison  int
 }

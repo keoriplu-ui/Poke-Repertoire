@@ -4,16 +4,16 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
-	recuperation_pokemon "poke-repertoire/src/golang/recuperation/pokemon"
+	recuperation_pokemon "poke-repertoire/src/golang/get_functions/pokemon"
 	"poke-repertoire/src/golang/structures"
 	"testing"
 )
 
-func TestRecuperation_pokemon(t *testing.T) {
+func Test_get_pokemons(t *testing.T) {
 	t.Run("Succès - Récupération des pokémons", func(t *testing.T) {
 		mockPokemons := []structures.Pokemon{
-			{Id: 1, Nom: "Bulbizarre"},
-			{Id: 4, Nom: "Salamèche"},
+			{Id: 1, Name: "Bulbizarre"},
+			{Id: 4, Name: "Salamèche"},
 		}
 
 		// Création d'un faux serveur HTTP local pour simuler l'API
@@ -24,7 +24,7 @@ func TestRecuperation_pokemon(t *testing.T) {
 		}))
 		defer server.Close()
 
-		pokemons, errMsg := recuperation_pokemon.Recuperation_pokemon()
+		pokemons, errMsg := recuperation_pokemon.Get_pokemons()
 
 		if errMsg != "" {
 			t.Errorf("Aucune erreur attendue, mais reçu : %s", errMsg)
@@ -32,8 +32,8 @@ func TestRecuperation_pokemon(t *testing.T) {
 		if len(pokemons) != len(mockPokemons) {
 			t.Fatalf("Attendu %d pokémons, mais reçu %d", len(mockPokemons), len(pokemons))
 		}
-		if pokemons[0].Nom != "Bulbizarre" {
-			t.Errorf("Attendu 'Bulbizarre', mais reçu '%s'", pokemons[0].Nom)
+		if pokemons[0].Name != "Bulbizarre" {
+			t.Errorf("Attendu 'Bulbizarre', mais reçu '%s'", pokemons[0].Name)
 		}
 	})
 
@@ -43,7 +43,7 @@ func TestRecuperation_pokemon(t *testing.T) {
 		}))
 		defer server.Close()
 
-		pokemons, errMsg := recuperation_pokemon.Recuperation_pokemon()
+		pokemons, errMsg := recuperation_pokemon.Get_pokemons()
 
 		if errMsg == "" {
 			t.Error("Un message d'erreur 404 était attendu, mais reçu chaîne vide")
@@ -60,7 +60,7 @@ func TestRecuperation_pokemon(t *testing.T) {
 		}))
 		defer server.Close()
 
-		pokemons, errMsg := recuperation_pokemon.Recuperation_pokemon()
+		pokemons, errMsg := recuperation_pokemon.Get_pokemons()
 
 		if errMsg == "" {
 			t.Error("Une erreur de décodage JSON était attendue, mais reçu chaîne vide")
@@ -71,7 +71,7 @@ func TestRecuperation_pokemon(t *testing.T) {
 	})
 
 	t.Run("Erreur Réseau - URL invalide", func(t *testing.T) {
-		pokemons, errMsg := recuperation_pokemon.Recuperation_pokemon()
+		pokemons, errMsg := recuperation_pokemon.Get_pokemons()
 
 		if errMsg == "" {
 			t.Error("Une erreur réseau était attendue, mais reçu chaîne vide")
