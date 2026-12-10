@@ -7,7 +7,7 @@ h2 {
 }
 
 body {
-    background-image: url("../images/noctali.png");
+    background-image: url("../pictures/noctali.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
@@ -23,15 +23,15 @@ body {
 }
 
 .fond1 {
-    background-image: url("../images/dresseurs.jpg");
+    background-image: url("../pictures/dresseurs.jpg");
 }
 
 .fond2 {
-    background-image: url("../images/équipe.jpg");
+    background-image: url("../pictures/équipe.jpg");
 }
 
 .fond3 {
-    background-image: url("../images/grainipiot.png");
+    background-image: url("../pictures/grainipiot.png");
 }
 
 .card {

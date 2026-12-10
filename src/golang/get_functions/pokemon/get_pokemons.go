@@ -1,4 +1,4 @@
-package recuperation_pokemon
+package get_pokemons
 
 import (
 	"encoding/json"
@@ -8,7 +8,7 @@ import (
 	"time"
 )
 
-func Recuperation_pokemon() ([]structures.Pokemon, string) {
+func Get_pokemons() ([]structures.Pokemon, string) {
 	client := http.Client{Timeout: 60 * time.Second}
 	reponse, err := client.Get("https://https//poke-repertoire.vercel.app/api/pokemon/")
 	if err != nil {
