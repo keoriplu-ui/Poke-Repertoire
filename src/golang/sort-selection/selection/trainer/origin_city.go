@@ -2,10 +2,10 @@ package trainer
 
 import "poke-repertoire/src/golang/structures"
 
-func OriginCity(trainers []structures.Dresseur, city string) []structures.Dresseur {
-	new := []structures.Dresseur{}
+func OriginCity(trainers []structures.Trainers, city string) []structures.Trainers {
+	new := []structures.Trainers{}
 	for _, trainer := range trainers {
-		if city == trainer.Ville_d_origine {
+		if city == trainer.Origin_city {
 			new = append(new, trainer)
 		}
 	}

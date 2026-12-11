@@ -3,7 +3,7 @@ package sort_team
 import "poke-repertoire/src/golang/structures"
 
 // Sift fait descendre a[i] à sa place dans le tas a[:n]
-func Sift(a []structures.Equipe, i int, n int) {
+func Sift(a []structures.Teams, i int, n int) {
 	for {
 		enfant := 2*i + 1 //enfant de gauche
 		if enfant >= n {

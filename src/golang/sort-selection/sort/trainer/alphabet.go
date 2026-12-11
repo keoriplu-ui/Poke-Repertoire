@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func Alphabet(a []structures.Dresseur, order string) {
+func Alphabet(a []structures.Trainers, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)
 	// 1. Construire un tas max, en partant du dernier nœud ayant un enfant

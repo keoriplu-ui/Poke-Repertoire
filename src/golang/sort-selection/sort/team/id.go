@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func Id(a []structures.Equipe, order string) {
+func Id(a []structures.Teams, order string) {
 
 	//Trie la tranche en place par ordre croissant
 	n := len(a)

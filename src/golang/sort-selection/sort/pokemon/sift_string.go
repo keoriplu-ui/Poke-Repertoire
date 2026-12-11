@@ -11,10 +11,10 @@ func SiftString(a []structures.Pokemon, i int, n int) {
 		}
 		//Choisir le plus grand des deux enfants
 		droit := enfant + 1
-		if droit < n && a[droit].Nom > a[enfant].Nom {
+		if droit < n && a[droit].Name > a[enfant].Name {
 			enfant = droit
 		}
-		if a[i].Nom >= a[enfant].Nom {
+		if a[i].Name >= a[enfant].Name {
 			return
 		}
 		a[i], a[enfant] = a[enfant], a[i]

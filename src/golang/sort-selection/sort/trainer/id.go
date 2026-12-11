@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-func Id(a []structures.Dresseur, order string) {
+func Id(a []structures.Trainers, order string) {
 	for i := range a {
 		a[i].IndexComparison = a[i].Id
 	}
