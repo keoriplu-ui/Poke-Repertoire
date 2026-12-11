@@ -9,7 +9,9 @@ import (
 
 func Trainers(tr []structures.Trainers, e string) func(response_writer http.ResponseWriter, request *http.Request) {
 	return func(response_writer http.ResponseWriter, request *http.Request) {
-		template, err := template.ParseFiles("./src/html-css/trainers.html")
+		template, err := template.ParseFiles(
+			"./src/html-css/trainers.html",
+			"./src/html-css/pokemon.html")
 		if err != nil {
 			log.Println("Erreur template :", err)
 			http.Error(response_writer, "Erreur lors du chargement de la page", http.StatusInternalServerError)

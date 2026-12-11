@@ -3,20 +3,21 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Nunito:wght@400;600&display=swap">
         <link rel="stylesheet" href="/html-css/style.css">
-        <link rel="icon" type="pictures/png" sizes="32x32" href="/pictures/logo_superball.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="../pictures/logo_superball.png">
         <title>teams</title>
     </head>
-    <body>
+    <body class="pokedex">
         <a href="index.html" class="back-btn" title="Retour à l'accueil">← Accueil</a>
         <center><h1>Equipe</h1></center>
         {{range .}}
         <div>
             <h2>Équipe n°{{.Id}}</h2>
             {{range .Team_Pokemon}}
-                <p>
-                    {{.Name}}
-                </p>
+            <article class="dex-grid">
+                {{template "pokemon" .}}
+            </article>
             {{end}}
         </div>
         {{end}}

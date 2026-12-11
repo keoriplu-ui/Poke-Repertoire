@@ -9,7 +9,9 @@ import (
 
 func Pokemons(po []structures.Pokemon, e string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
-		t, err := template.ParseFiles("./src/html-css/pokemons.html")
+		t, err := template.ParseFiles(
+			"./src/html-css/pokemons.html",
+			"./src/html-css/pokemon.html")
 		if err != nil {
 			log.Println("Erreur template :", err)
 			http.Error(w, "Erreur lors du chargement de la page", http.StatusInternalServerError)
@@ -17,7 +19,7 @@ func Pokemons(po []structures.Pokemon, e string) func(w http.ResponseWriter, r *
 		}
 		if e != "" {
 			log.Println(e)
-			http.Error(w, "Erreur lors de la récupération des équipes", http.StatusInternalServerError)
+			http.Error(w, "Erreur lors de la récupération des pokémons", http.StatusInternalServerError)
 			return
 		}
 

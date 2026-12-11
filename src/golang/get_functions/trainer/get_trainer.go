@@ -35,6 +35,11 @@ func Get_trainers() ([]structures.Trainers, string) {
 			return []structures.Trainers{}, err
 		}
 		dresseurs[i].Best_buddy = best_buddy
+		id := len(dresseurs[i].Team) - 1
+		for rune(dresseurs[i].Team[id]) != '/' {
+			id--
+		}
+		dresseurs[i].Team = dresseurs[i].Team[id+1:]
 	}
 	return dresseurs, ""
 }
