@@ -10,7 +10,7 @@ import (
 func main() {
 	//Créer des variables avec tous les dresseurs, pokemons et équipes ici
 	
-		ways.AllWays()
+	ways.AllWays()
 
 	fmt.Println("Serveur lancé : http://localhost:8080")
 

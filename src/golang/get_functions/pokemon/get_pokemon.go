@@ -9,7 +9,7 @@ import (
 )
 
 func Get_pokemon(lien string) (structures.Pokemon, string) {
-	client := http.Client{Timeout: 60 * time.Second}
+	client := http.Client{Timeout: 30 * time.Second}
 	reponse, err := client.Get(lien)
 	if err != nil {
 		fmt.Println(err)

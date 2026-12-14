@@ -9,7 +9,7 @@ import (
 )
 
 func Get_pokemons() ([]structures.Pokemon, string) {
-	client := http.Client{Timeout: 60 * time.Second}
+	client := http.Client{Timeout: 100 * time.Second}
 	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/pokemons")
 	if err != nil {
 		fmt.Println(err)
