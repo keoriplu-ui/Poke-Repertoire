@@ -12,12 +12,10 @@
         <a href="index.html" class="back-btn" title="Retour à l'accueil">← Accueil</a>
         <center><h1>Equipe</h1></center>
         {{range .}}
-        <div>
+        <div class="groupe">
             <h2>Équipe n°{{.Id}}</h2>
             {{range .Team_Pokemon}}
-            <article class="dex-grid">
                 {{template "pokemon" .}}
-            </article>
             {{end}}
         </div>
         {{end}}
