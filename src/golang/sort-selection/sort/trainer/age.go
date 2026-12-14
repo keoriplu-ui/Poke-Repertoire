@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-//Age tri les dresseurs dans l'ordre numérique de leur âge avec un tri par tas
+// Age tri les dresseurs dans l'ordre numérique de leur âge avec un tri par tas
 func Age(a []structures.Trainers, order string) {
 	for i := range a {
 		a[i].IndexComparison = a[i].Age
@@ -22,7 +22,7 @@ func Age(a []structures.Trainers, order string) {
 		Sift(a, 0, end)
 	}
 	//retourner la liste si order est "decroissant"
-	if order == "decroissant" {
+	if order == "Decroissant" {
 		slices.Reverse(a)
 	}
 }

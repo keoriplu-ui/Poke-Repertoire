@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-//Id tri les équipes dans l'ordre numérique de leur id avec un tri par tas
+// Id tri les équipes dans l'ordre numérique de leur id avec un tri par tas
 func Id(a []structures.Teams, order string) {
 
 	//Trie la tranche en place par ordre croissant
@@ -20,7 +20,7 @@ func Id(a []structures.Teams, order string) {
 		Sift(a, 0, end)
 	}
 	//retourner la liste si order est "decroissant"
-	if order == "decroissant" {
+	if order == "Decroissant" {
 		slices.Reverse(a)
 	}
 }

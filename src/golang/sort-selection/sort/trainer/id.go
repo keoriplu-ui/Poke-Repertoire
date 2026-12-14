@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-//Alphabet tri les dresseurs dans l'ordre numérique de leur id avec un tri par tas
+// Alphabet tri les dresseurs dans l'ordre numérique de leur id avec un tri par tas
 func Id(a []structures.Trainers, order string) {
 	for i := range a {
 		a[i].IndexComparison = a[i].Id
@@ -22,7 +22,7 @@ func Id(a []structures.Trainers, order string) {
 		Sift(a, 0, end)
 	}
 	//retourner la liste si order est "decroissant"
-	if order == "decroissant" {
+	if order == "Decroissant" {
 		slices.Reverse(a)
 	}
 }

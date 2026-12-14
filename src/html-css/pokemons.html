@@ -13,11 +13,173 @@
     <header class="dex-header">
         <div class="dex-lens" aria-hidden="true"></div>
         <h1>Pokédex</h1>
+        <form action="/pokemons" method="POST">
+            <h2>Sélection</h2>
+            <label for="nom">Nom :</label>
+            <input type="text" id="nom" name="nom" value="{{ (index . 0).Name }}">
+
+            <label for="generation">Génération :</label>
+            <input type="number" id="generation" name="generation" min="0" max="9" value="{{ (index . 0).Generation }}">
+
+            <label for="attaque_spe">Attaque Spéciale :</label>
+            <input type="text" id="attaque_spe" name="attaque_spe" value="{{ (index . 0).Attack }}">
+
+            <label for="type1">Type 1 :</label>
+            <select id="type1" name="type1">
+                <option value="{{ (index . 0).Type1 }}">{{ or (index . 0).Type1 "-" }}</option>
+                {{ if ne (index . 0).Type1 "" }}
+                <option value="">-</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Normal" }}
+                <option value="Normal">Normal</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Feu" }}
+                <option value="Feu">Feu</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Eau" }}
+                <option value="Eau">Eau</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Plante" }}
+                <option value="Plante">Plante</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Électrik" }}
+                <option value="Électrik">Électrik</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Glace" }}
+                <option value="Glace">Glace</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Combat" }}
+                <option value="Combat">Combat</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Poison" }}
+                <option value="Poison">Poison</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Sol" }}
+                <option value="Sol">Sol</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Vol" }}
+                <option value="Vol">Vol</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Psy" }}
+                <option value="Psy">Psy</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Insecte" }}
+                <option value="Insecte">Insecte</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Roche" }}
+                <option value="Roche">Roche</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Spectre" }}
+                <option value="Spectre">Spectre</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Dragon" }}
+                <option value="Dragon">Dragon</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Ténèbre" }}
+                <option value="Ténèbre">Ténèbre</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Acier" }}
+                <option value="Acier">Acier</option>
+                {{ end }}
+                {{ if ne (index . 0).Type1 "Fée" }}
+                <option value="Fée">Fée</option>
+                {{ end }}
+            </select>
+
+            <label for="type2">Type 2 :</label>
+            <select id="type2" name="type2">
+                <option value="{{ (index . 0).Type2 }}">{{ or (index . 0).Type2 "-" }}</option>
+                {{ if ne (index . 0).Type2 "" }}
+                <option value="">-</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Normal" }}
+                <option value="Normal">Normal</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Feu" }}
+                <option value="Feu">Feu</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Eau" }}
+                <option value="Eau">Eau</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Plante" }}
+                <option value="Plante">Plante</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Électrik" }}
+                <option value="Électrik">Électrik</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Glace" }}
+                <option value="Glace">Glace</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Combat" }}
+                <option value="Combat">Combat</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Poison" }}
+                <option value="Poison">Poison</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Sol" }}
+                <option value="Sol">Sol</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Vol" }}
+                <option value="Vol">Vol</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Psy" }}
+                <option value="Psy">Psy</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Insecte" }}
+                <option value="Insecte">Insecte</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Roche" }}
+                <option value="Roche">Roche</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Spectre" }}
+                <option value="Spectre">Spectre</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Dragon" }}
+                <option value="Dragon">Dragon</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Ténèbre" }}
+                <option value="Ténèbre">Ténèbre</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Acier" }}
+                <option value="Acier">Acier</option>
+                {{ end }}
+                {{ if ne (index . 0).Type2 "Fée" }}
+                <option value="Fée">Fée</option>
+                {{ end }}
+            </select>
+
+            <h2>Tri</h2>
+
+            <label for="organisation">Rangement</label>
+            <select name="organisation" id="organisation">
+                <option value= "{{ (index . 0).Organisation }}">{{ (index . 0).Organisation }}</option>
+                {{ if ne (index . 0).Organisation "Id" }}
+                <option value="Id">Id</option>
+                {{ end }}
+                {{ if ne (index . 0).Organisation "Alphabet" }}
+                <option value="Alphabet">Alphabet</option>
+                {{ end }}
+            </select>
+
+            <label for="ordre">Ordre</label>
+            <select name="ordre" id="ordre">
+                <option value="{{(index . 0).Ascending}}">{{(index . 0).Ascending}}</option>
+                {{ if ne (index . 0).Ascending "Croissant" }}
+                <option value="Croissant">Croissant</option>
+                {{end}}
+                {{ if ne (index . 0).Ascending "Decroissant" }}
+                <option value="Decroissant">Decroissant</option>
+                {{end}}
+            </select>
+
+
+            <button type="submit">Envoyer</button>
+        </form>
         <button class="back-btn" onclick="window.location.href='index.html'" title="Retour à l'accueil">← Accueil</button>
     </header>
 
     <main class="dex-grid">
-        {{range .}}
+        {{range (index . 1)}}
             {{template "pokemon" .}}
         {{end}}
     </main>

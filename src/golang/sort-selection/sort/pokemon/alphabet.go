@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-//Alphabet tri les pokémons dans l'ordre alphabétique avec un tri par tas
+// Alphabet tri les pokémons dans l'ordre alphabétique avec un tri par tas
 func Alphabet(a []structures.Pokemon, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)
@@ -18,8 +18,8 @@ func Alphabet(a []structures.Pokemon, order string) {
 		a[0], a[end] = a[end], a[0]
 		SiftString(a, 0, end)
 	}
-	//retourner la liste si order est "decroissant"
-	if order == "decroissant" {
+	//retourner la liste si order est "Decroissant"
+	if order == "Decroissant" {
 		slices.Reverse(a)
 	}
 }

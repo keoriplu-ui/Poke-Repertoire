@@ -5,7 +5,7 @@ import (
 	"slices"
 )
 
-//Alphabet tri les dresseurs dans l'ordre alphabétique avec un tri par tas
+// Alphabet tri les dresseurs dans l'ordre alphabétique avec un tri par tas
 func Alphabet(a []structures.Trainers, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)
@@ -19,7 +19,7 @@ func Alphabet(a []structures.Trainers, order string) {
 		SiftString(a, 0, end)
 	}
 	//retourner la liste si order est "decroissant"
-	if order == "decroissant" {
+	if order == "Decroissant" {
 		slices.Reverse(a)
 	}
 }
