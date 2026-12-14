@@ -6,6 +6,7 @@ import (
 	"text/template"
 )
 
+//Home affiche la page d'accueil du Poke-Répertoire
 func Home(w http.ResponseWriter, r *http.Request) {
 	t, err := template.ParseFiles("./src/html-css/index.html")
 	if err != nil {
@@ -14,7 +15,7 @@ func Home(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	err = t.Execute(w, 10)
+	err = t.Execute(w, nil)
 	if err != nil {
 		log.Println("Erreur execution :", err)
 	}

@@ -5,6 +5,7 @@ import (
 	"slices"
 )
 
+//Alphabet tri les dresseurs dans l'ordre alphabétique avec un tri par tas
 func Alphabet(a []structures.Trainers, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)

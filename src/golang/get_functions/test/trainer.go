@@ -5,6 +5,7 @@ import (
 	"poke-repertoire/src/golang/get_functions/trainer"
 )
 
+//Test_get_trainers affiche le résultat de la récupération de tous les dresseurs
 func Test_get_trainers() {
 	dresseurs, err := get_trainer.Get_trainers()
 	if err != "" {

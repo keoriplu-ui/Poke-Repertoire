@@ -5,8 +5,8 @@ import (
 	"slices"
 )
 
+//Id tri les pokémons dans l'ordre numérique de leur id avec un tri par tas
 func Id(a []structures.Pokemon, order string) {
-
 	//Trie la tranche en place par ordre croissant
 	n := len(a)
 	// 1. Construire un tas max, en partant du dernier nœud ayant un enfant

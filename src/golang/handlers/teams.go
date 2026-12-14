@@ -7,6 +7,7 @@ import (
 	"text/template"
 )
 
+//Teams affiche toutes les équipes du Poke-Répertoire
 func Teams(te []structures.Teams, e string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		t, err := template.ParseFiles(

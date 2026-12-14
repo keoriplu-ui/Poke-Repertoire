@@ -6,6 +6,7 @@ import (
 	"poke-repertoire/src/golang/structures"
 )
 
+//GetTeamPoke récupère les pokémons à partir de leur liens pour chaques équipes
 func GetTeamPoke(equipes []structures.Teams) ([]structures.Teams, string) {
 
 	for index, equipe := range equipes {

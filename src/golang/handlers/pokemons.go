@@ -7,6 +7,7 @@ import (
 	"text/template"
 )
 
+//Pokemons affiche la page avec tous les pokémons du Poke-Répertoire
 func Pokemons(po []structures.Pokemon, e string) func(w http.ResponseWriter, r *http.Request) {
 	return func(w http.ResponseWriter, r *http.Request) {
 		t, err := template.ParseFiles(

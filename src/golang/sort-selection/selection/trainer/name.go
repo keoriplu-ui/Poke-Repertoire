@@ -5,6 +5,7 @@ import (
 	"strings"
 )
 
+//Name renvoie une liste de dresseurs ne contenant que le nom sélectionné
 func Name(trainers []structures.Trainers, name string) []structures.Trainers {
 	new := []structures.Trainers{}
 	for _, trainer := range trainers {

@@ -7,6 +7,7 @@ import (
 	"text/template"
 )
 
+//Trainers affiche tous les dresseurs du Poke-Répertoire
 func Trainers(tr []structures.Trainers, e string) func(response_writer http.ResponseWriter, request *http.Request) {
 	return func(response_writer http.ResponseWriter, request *http.Request) {
 		template, err := template.ParseFiles(

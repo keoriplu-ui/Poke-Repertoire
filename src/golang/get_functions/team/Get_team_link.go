@@ -8,6 +8,7 @@ import (
 	"time"
 )
 
+//GetTeamLink récupère l'Id des équipes et les liens des pokémons qui les constitues
 func GetTeamLink() ([]structures.Teams, string) {
 	client := http.Client{Timeout: 100 * time.Second}
 	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/teams")

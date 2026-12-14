@@ -5,6 +5,7 @@ import (
 	"slices"
 )
 
+//Alphabet tri les pokémons dans l'ordre alphabétique avec un tri par tas
 func Alphabet(a []structures.Pokemon, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)

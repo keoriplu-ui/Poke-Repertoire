@@ -8,6 +8,7 @@ import (
 	"poke-repertoire/src/golang/handlers"
 )
 
+//Allways définit toutes les routes du Poke-Répertoire et charge les données de l'API au lancement du serveur
 func AllWays() {
 
 	pokemons, error_poke := get_pokemons.Get_pokemons()

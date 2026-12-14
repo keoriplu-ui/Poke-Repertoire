@@ -7,7 +7,7 @@ import (
 	"poke-repertoire/src/golang/structures"
 	"time"
 )
-
+//Get_pokemon récupére un seul pokémon à l'aide d'un lien
 func Get_pokemon(lien string) (structures.Pokemon, string) {
 	client := http.Client{Timeout: 30 * time.Second}
 	reponse, err := client.Get(lien)

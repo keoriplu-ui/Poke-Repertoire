@@ -9,6 +9,7 @@ import (
 	"time"
 )
 
+//Get_trainers récupère tous les dresseurs de l'API
 func Get_trainers() ([]structures.Trainers, string) {
 	client := http.Client{Timeout: 100 * time.Second}
 	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/trainers")
