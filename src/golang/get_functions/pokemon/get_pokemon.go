@@ -1,4 +1,4 @@
-package team
+package get_pokemons
 
 import (
 	"encoding/json"
@@ -7,9 +7,9 @@ import (
 	"poke-repertoire/src/golang/structures"
 	"time"
 )
-
-func Get_pokemons_for_team(lien string) (structures.Pokemon, string) {
-	client := http.Client{Timeout: 60 * time.Second}
+//Get_pokemon récupére un seul pokémon à l'aide d'un lien
+func Get_pokemon(lien string) (structures.Pokemon, string) {
+	client := http.Client{Timeout: 30 * time.Second}
 	reponse, err := client.Get(lien)
 	if err != nil {
 		fmt.Println(err)

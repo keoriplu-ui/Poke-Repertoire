@@ -5,7 +5,8 @@ import (
 	"slices"
 )
 
-func Age(a []structures.Dresseur, order string) {
+//Age tri les dresseurs dans l'ordre numérique de leur âge avec un tri par tas
+func Age(a []structures.Trainers, order string) {
 	for i := range a {
 		a[i].IndexComparison = a[i].Age
 	}

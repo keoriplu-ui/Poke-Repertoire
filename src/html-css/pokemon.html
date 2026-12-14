@@ -1,0 +1,19 @@
+{{define "pokemon"}}
+        <article class="dex-card" data-type="{{.First_type}}">
+            <div class="dex-frame">
+                <img class="dex-sprite" src="{{.Picture}}" alt="{{.Name}}" loading="lazy">
+                <div class="dex-ident">
+                    <span class="dex-id">N°{{.Id}}</span>
+                    <h2>{{.Name}}</h2>
+                    <p class="dex-attack"><span>Attaque phare : </span>{{.Signature_attack}}</p>
+                </div>
+                
+                <div class="dex-side">
+                    <span class="type" data-type="{{.First_type}}">{{.First_type}}</span>
+                    {{if .Second_type}}<span class="type" data-type="{{.Second_type}}">{{.Second_type}}</span>{{end}}
+                </div>
+                <p class="dex-desc">{{.Description}}</p>
+                <p class="dex-gen">Gen {{.Generation}}</p>
+            </div>
+        </article>
+{{end}}

@@ -5,7 +5,8 @@ import (
 	"slices"
 )
 
-func Id(a []structures.Dresseur, order string) {
+//Alphabet tri les dresseurs dans l'ordre numérique de leur id avec un tri par tas
+func Id(a []structures.Trainers, order string) {
 	for i := range a {
 		a[i].IndexComparison = a[i].Id
 	}

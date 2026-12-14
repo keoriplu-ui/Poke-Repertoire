@@ -5,14 +5,15 @@ import (
 	"strconv"
 )
 
-func Selection_Id(id string, e []structures.Equipe) ([]structures.Equipe, string) {
+//SelectionId renvoie une liste d'équipes ne contenant que l'Id sélectionnée
+func SelectionId(id string, e []structures.Teams) ([]structures.Teams, string) {
 	id_nombre, err := strconv.Atoi(id)
 	if err != nil {
 		return e, err.Error()
 	}
 	for _, equipe := range e {
 		if equipe.Id == id_nombre {
-			return []structures.Equipe{equipe}, ""
+			return []structures.Teams{equipe}, ""
 		}
 	}
 	return e, "Aucune des équipes ne possède cet id"

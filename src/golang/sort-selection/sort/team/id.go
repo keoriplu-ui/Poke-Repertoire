@@ -5,7 +5,8 @@ import (
 	"slices"
 )
 
-func Id(a []structures.Equipe, order string) {
+//Id tri les équipes dans l'ordre numérique de leur id avec un tri par tas
+func Id(a []structures.Teams, order string) {
 
 	//Trie la tranche en place par ordre croissant
 	n := len(a)

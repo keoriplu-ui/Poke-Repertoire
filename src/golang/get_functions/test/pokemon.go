@@ -8,7 +8,7 @@ import (
 	"poke-repertoire/src/golang/structures"
 	"testing"
 )
-
+//Test
 func Test_get_pokemons(t *testing.T) {
 	t.Run("Succès - Récupération des pokémons", func(t *testing.T) {
 		mockPokemons := []structures.Pokemon{

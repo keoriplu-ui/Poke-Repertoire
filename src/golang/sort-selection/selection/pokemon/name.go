@@ -5,10 +5,11 @@ import (
 	"strings"
 )
 
+//Name renvoie une liste de pokémons ne contenant que le nom sélectionné
 func Name(pokemons []structures.Pokemon, name string) []structures.Pokemon {
 	new := []structures.Pokemon{}
 	for _, pokemon := range pokemons {
-		if strings.EqualFold(name, pokemon.Nom) {
+		if strings.EqualFold(name, pokemon.Name) {
 			new = append(new, pokemon)
 		}
 	}

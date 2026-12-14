@@ -1,4 +1,4 @@
-package team
+package get_team
 
 import (
 	"encoding/json"
@@ -8,8 +8,9 @@ import (
 	"time"
 )
 
-func Get_team_link() ([]structures.Teams, string) {
-	client := http.Client{Timeout: 60 * time.Second}
+//GetTeamLink récupère l'Id des équipes et les liens des pokémons qui les constitues
+func GetTeamLink() ([]structures.Teams, string) {
+	client := http.Client{Timeout: 100 * time.Second}
 	reponse, err := client.Get("https://poke-repertoire.vercel.app/api/teams")
 	if err != nil {
 		fmt.Println(err)

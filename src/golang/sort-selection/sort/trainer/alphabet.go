@@ -5,7 +5,8 @@ import (
 	"slices"
 )
 
-func Alphabet(a []structures.Dresseur, order string) {
+//Alphabet tri les dresseurs dans l'ordre alphabétique avec un tri par tas
+func Alphabet(a []structures.Trainers, order string) {
 	//Trie la tranche en place par ordre croissant
 	n := len(a)
 	// 1. Construire un tas max, en partant du dernier nœud ayant un enfant
