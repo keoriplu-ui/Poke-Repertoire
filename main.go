@@ -8,6 +8,7 @@ import (
 )
 
 func main() {
+	//Créer des variables avec tous les dresseurs, pokemons et équipes ici
 	fmt.Println("Serveur lancé : http://localhost:8080")
 
 	// Gestion des fichiers CSS et HTML statiques

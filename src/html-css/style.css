@@ -104,3 +104,219 @@ p {
     transform: scale(1.05);
     filter: grayscale(0%);
 }
+
+
+/* ==========================================================
+   POKÉDEX — à coller tout en bas de style.css
+   Tout est préfixé par body.pokedex : n'affecte que pokemons.html
+   ========================================================== */
+body.pokedex {
+    margin: 0;
+    min-height: 100vh;
+    background: #0f1424;
+    color: #e9ecf5;
+    font-family: "Nunito", system-ui, sans-serif;
+    text-align: left;
+}
+
+/* En-tête façon coque rouge */
+body.pokedex .dex-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem clamp(1rem, 4vw, 3rem);
+    background: linear-gradient(#c8102e, #8e0b20);
+    border-bottom: 6px solid #000;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+body.pokedex .dex-header h1 {
+    margin: 0;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #fff;
+}
+body.pokedex .dex-lens {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #bfe3ff 0 15%, #3b8cff 40%, #0b3b8a 100%);
+    border: 4px solid #fff;
+    box-shadow: 0 0 0 3px #000;
+}
+body.pokedex .back-btn {
+    position: static;
+    margin: 0 0 0 auto;
+    padding: .5rem .9rem;
+    border: 2px solid #000;
+    border-radius: 6px;
+    background: #fff;
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+}
+body.pokedex .back-btn:hover { background: #ffde00; }
+
+/* Grille responsive */
+body.pokedex .dex-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Carte = l'image du Pokédex, tout est placé dessus en % */
+body.pokedex .dex-card {
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+}
+/* L'image du Pokédex est en fond : la carte garde toujours ses proportions */
+body.pokedex .dex-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 614 / 962;
+    /* pokedex.png est un carré 1032x1032 avec des bords transparents :
+       on agrandit le fond pour que seul le Pokédex remplisse la carte */
+    background: url("../pictures/pokedex.png") no-repeat;
+    background-size: 168.1% 107.3%;
+    background-position: 50% 47.1%;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+    container-type: inline-size; /* tailles en cqw = % de la largeur de la carte */
+    color: #1b1b2f;
+    text-align: left;
+}
+body.pokedex .dex-frame > * {
+    position: absolute;
+    margin: 0;
+    box-sizing: border-box;
+    color: #1b1b2f;
+    opacity: 1;
+}
+body.pokedex .dex-frame p,
+body.pokedex .dex-frame h2,
+body.pokedex .dex-frame span {
+    color: #1b1b2f;
+    text-align: left;
+    opacity: 1;
+}
+
+/* Sprite : en haut, au centre du cercle */
+body.pokedex .dex-sprite {
+    top: 28%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32%;
+    height: 14%;
+    max-width: none;
+    max-height: none;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    object-fit: contain;
+}
+
+/* N° + nom : en haut à gauche de la bande bleue */
+body.pokedex .dex-ident { top: 35%; left: 4%; width: 32%; }
+body.pokedex .dex-id {
+    display: block;
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: 4cqw;
+}
+body.pokedex .dex-ident h2 {
+    margin: 0;
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 5.5cqw;
+    line-height: 1.1;
+    color: #1b1b2f;
+    overflow-wrap: anywhere;
+}
+
+/* Types + attaque : colonne de droite */
+body.pokedex .dex-side {
+    top: 35%;
+    right: 4%;
+    width: 28%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 1.5cqw;
+}
+body.pokedex .type {
+    padding: .6cqw 2.4cqw;
+    border-radius: 999px;
+    background: var(--type-color, #9099a1);
+    color: #fff !important;
+    font-size: 4cqw;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+body.pokedex .dex-attack {
+    margin: 0cqw 0 0;
+    font-size: 4cqw;
+    font-weight: 700;
+    line-height: 1.2;
+}
+body.pokedex .dex-attack span {
+    display: block;
+    font-weight: 400;
+    opacity: .75;
+}
+
+/* Description : encadré au centre */
+body.pokedex .dex-desc {
+    top: 49%;
+    left: 4%;
+    width: 92%;
+    height: 17%;
+    padding: 1.8cqw 2.2cqw;
+    border: .6cqw solid #1b1b2f;
+    border-radius: 2cqw;
+    background: rgba(255, 255, 255, .55);
+    font-size: 4cqw;
+    line-height: 1.35;
+    overflow-y: auto;
+}
+
+/* Génération : dans le cercle du bas */
+body.pokedex .dex-gen {
+    top: 69.5%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: "Chakra Petch", sans-serif;
+    font-weight: 700;
+    font-size: 4.5cqw;
+    white-space: nowrap;
+    text-align: center;
+}
+
+/* Couleurs des types (noms français) */
+body.pokedex [data-type="Normal"]   { --type-color: #9099a1; }
+body.pokedex [data-type="Feu"]      { --type-color: #ff9c54; }
+body.pokedex [data-type="Eau"]      { --type-color: #4d90d5; }
+body.pokedex [data-type="Plante"]   { --type-color: #63bb5b; }
+body.pokedex [data-type="Électrik"] { --type-color: #f3d23b; }
+body.pokedex [data-type="Glace"]    { --type-color: #74cec0; }
+body.pokedex [data-type="Combat"]   { --type-color: #ce4069; }
+body.pokedex [data-type="Poison"]   { --type-color: #ab6ac8; }
+body.pokedex [data-type="Sol"]      { --type-color: #d97746; }
+body.pokedex [data-type="Vol"]      { --type-color: #8fa8dd; }
+body.pokedex [data-type="Psy"]      { --type-color: #f97176; }
+body.pokedex [data-type="Insecte"]  { --type-color: #90c12c; }
+body.pokedex [data-type="Roche"]    { --type-color: #c7b78b; }
+body.pokedex [data-type="Spectre"]  { --type-color: #5269ac; }
+body.pokedex [data-type="Dragon"]   { --type-color: #0a6dc4; }
+body.pokedex [data-type="Ténèbres"] { --type-color: #5a5366; }
+body.pokedex [data-type="Acier"]    { --type-color: #5a8ea1; }
+body.pokedex [data-type="Fée"]      { --type-color: #ec8fe6; }
+
+/* Mobile */
+@media (max-width: 500px) {
+    body.pokedex .dex-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    body.pokedex .back-btn { padding: .4rem .6rem; font-size: .85rem; }
+}

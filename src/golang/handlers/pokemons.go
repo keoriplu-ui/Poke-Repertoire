@@ -17,7 +17,7 @@ func Pokemons(w http.ResponseWriter, r *http.Request) {
 	Pokemons, erreur := get_pokemons.Get_pokemons()
 	if erreur != "" {
 		log.Println(erreur)
-		http.Error(w, "Erreur lors de la récupération des équipes", http.StatusInternalServerError)
+		http.Error(w, "Erreur lors de la récupération des pokémons", http.StatusInternalServerError)
 		return
 	}
 
