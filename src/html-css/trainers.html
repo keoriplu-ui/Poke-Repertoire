@@ -9,7 +9,7 @@
         <title>trainers</title>
     </head>
     
-    <body>
+    <body class="pokedex">
         <button class="back-btn" onclick="window.location.href='../../index.html'" title="Retour à l'accueil">← Accueil</button>
         <center><h1>Dresseurs</h1></center>
         
@@ -21,7 +21,7 @@
                     <p>Age : {{.Age}} ans</p>
                     <p>Région d'origine : {{.Origin_region}}</p>
                     <p>Ville d'origine : {{.Origin_city}}</p>
-                    <p>Pokémon favori : {{template pokemon .Best_buddy}}</p>
+                    <p>Pokémon favori : {{template "pokemon" .Best_buddy}}</p>
                     <p>Equipe : {{.Team}}</p>
                 
         {{end}}
